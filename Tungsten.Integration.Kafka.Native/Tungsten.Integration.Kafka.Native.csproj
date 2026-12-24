@@ -1,0 +1,48 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+		<PlatformTarget>x64</PlatformTarget>
+		<SelfContained>false</SelfContained>
+		<RootNamespace>Tungsten.Integration.Kafka.Native</RootNamespace>
+		<AssemblyName>Tungsten.Integration.Kafka.Native</AssemblyName>
+		<ImplicitUsings>disable</ImplicitUsings>
+		<Nullable>disable</Nullable>
+		<LangVersion>latest</LangVersion>
+		<!-- Change the version for every upload to the TotalAgility Store. -->
+		<Version>2.0.0</Version>
+		<Company>Tungsten Automation Labs</Company>
+		<Product>TotalAgility Kafka Connector (native protocol)</Product>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Confluent.Kafka" Version="2.16.0" />
+		<!-- Stay on the .NET 8 line (8.0.2 or a later 8.0.x patch): 9.x and later do not load in TotalAgility. -->
+		<PackageReference Include="System.Security.Cryptography.Pkcs" Version="8.0.2" ExcludeAssets="runtime" />
+	</ItemGroup>
+
+	<!--
+    TotalAgility Store package.
+    Before publishing: empty the publish folder, so no DLLs from an earlier build are left behind.
+    After publishing: zip only the .dll files, at the root of the ZIP, as <AssemblyName>.zip in the publish folder.
+  -->
+	<Target Name="CleanPublishFolderForTotalAgility" BeforeTargets="PrepareForPublish">
+		<RemoveDir Directories="$(PublishDir)" Condition="'$(PublishDir)' != '' And Exists('$(PublishDir)')" />
+	</Target>
+
+	<Target Name="ZipForTotalAgility" AfterTargets="Publish">
+		<PropertyGroup>
+			<TaZipStage>$(MSBuildProjectDirectory)\obj\totalagility-zip\</TaZipStage>
+			<TaZipFile>$([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '$(PublishDir)', '$(AssemblyName).zip'))</TaZipFile>
+		</PropertyGroup>
+		<ItemGroup>
+			<TaDlls Include="$(PublishDir)*.dll" />
+		</ItemGroup>
+		<RemoveDir Directories="$(TaZipStage)" />
+		<Copy SourceFiles="@(TaDlls)" DestinationFolder="$(TaZipStage)" />
+		<ZipDirectory SourceDirectory="$(TaZipStage)" DestinationFile="$(TaZipFile)" Overwrite="true" />
+		<Message Importance="high" Text="TotalAgility package ready: $(TaZipFile) (version $(Version), @(TaDlls->Count()) DLLs)" />
+	</Target>
+
+</Project>

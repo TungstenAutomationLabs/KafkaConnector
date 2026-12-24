@@ -361,3 +361,12 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Certificates, keys and Base64 copies (never commit)
+*.p12
+*.key
+*.crt
+*.pem
+*.cer
+*-base64.txt
+/.github/copilot-instructions.md

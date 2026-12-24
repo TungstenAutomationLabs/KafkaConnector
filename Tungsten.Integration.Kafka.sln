@@ -1,11 +1,13 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.13.36105.23 d17.13
+VisualStudioVersion = 17.13.36105.23
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tungsten.Integration.Kafka", "Tungsten.Integration.Kafka.csproj", "{506906F1-0566-4AF1-B691-3D2AF88EAD56}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tungsten.Integration.Kafka.Runner", "..\Tungsten.Integration.Kafka.Runner\Tungsten.Integration.Kafka.Runner.csproj", "{BEC33347-1CDB-4E8F-AC53-D0DC8E91B688}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tungsten.Integration.Kafka.Native", "Tungsten.Integration.Kafka.Native\Tungsten.Integration.Kafka.Native.csproj", "{4D006506-851C-45EA-BAC4-459802E6BA12}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,6 +23,10 @@ Global
 		{BEC33347-1CDB-4E8F-AC53-D0DC8E91B688}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BEC33347-1CDB-4E8F-AC53-D0DC8E91B688}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BEC33347-1CDB-4E8F-AC53-D0DC8E91B688}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4D006506-851C-45EA-BAC4-459802E6BA12}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4D006506-851C-45EA-BAC4-459802E6BA12}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4D006506-851C-45EA-BAC4-459802E6BA12}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4D006506-851C-45EA-BAC4-459802E6BA12}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
